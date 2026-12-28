@@ -1,0 +1,4 @@
+output/stills/
+output/*.log
+output/soundtrack*.wav
+output/voiceover_48k.wav
