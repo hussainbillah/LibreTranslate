@@ -32,10 +32,8 @@ const args = Object.fromEntries(
 const format = args.format ?? "16x9";
 const [W, H] = format === "9x16" ? [1080, 1920] : [1920, 1080];
 const ctx = {};
-vm.runInNewContext(readFileSync(join(ROOT, "src/script.js"), "utf8"), ctx);
 vm.runInNewContext(readFileSync(join(ROOT, "src/timing.js"), "utf8").replace("window.TIMING", "globalThis.TIMING"), ctx);
-const SCRIPT = ctx.SCRIPT;
-if (ctx.TIMING?.duration) SCRIPT.duration = ctx.TIMING.duration;
+const SCRIPT = { fps: 30, duration: ctx.TIMING.duration };
 const fps = Number(args.fps ?? SCRIPT.fps);
 const outDir = join(ROOT, "output");
 mkdirSync(outDir, { recursive: true });
@@ -62,7 +60,7 @@ if (args.stills) {
   process.exit(0);
 }
 
-const out = args.out ?? join(outDir, `Sonicium_Entropy_Banking_Bengali_Promo.mp4`);
+const out = args.out ?? join(outDir, `Kepler_QMax_Network_Intrusion_Detection_Bengali.mp4`);
 const audio = args.audio === undefined ? join(outDir, "soundtrack.wav") : args.audio;
 const total = Math.round(SCRIPT.duration * fps);
 const ff = spawn(
@@ -74,7 +72,7 @@ const ff = spawn(
     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "main", "-level:v", "4.0", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p",
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
     "-movflags", "+faststart",
-    "-metadata", "title=Sonicium Entropy — ব্যাংকিং ও আর্থিক নিরাপত্তা",
+    "-metadata", "title=Kepler Q-Max — Network Intrusion Detection (Sonicium Quantum Lab Ltd.)",
     "-metadata:s:a:0", "language=ben",
     out,
   ],
