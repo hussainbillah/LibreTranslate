@@ -1,0 +1,6 @@
+output/stills/
+output/*.log
+output/soundtrack*.wav
+output/voiceover_48k.wav
+# partial render from an interrupted run; re-render before publishing
+output/*.mp4
