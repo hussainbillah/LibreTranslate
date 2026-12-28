@@ -48,3 +48,4 @@ ffmpeg pipeline as the earlier SQLL videos, with identical output specs.
 - Log lines use documentation-reserved IP ranges and are labelled *Illustrative*; the API request uses the placeholder `YOUR_API_KEY`.
 - On-screen company name is spelled **Sonicium** (the narration audio is left as recorded).
 - No burnt-in captions; the original SRT ships alongside the MP4.
+- Final mix normalised to −14 LUFS integrated, −1.1 dBTP (skill spec); music bed 24 dB below speech.
